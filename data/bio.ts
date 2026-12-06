@@ -162,9 +162,9 @@ export const experiences: Experience[] = [
   {
     id: 2,
     img: '/download.png',
-    role: 'MERN Stack Intern',
+    role: 'Software Developer Intern',
     company: 'Excellence Technology',
-    date: 'March 2023 – July 2023',
+    date: 'Jan 2023 – June 2023',
     desc: 'Built full-stack web applications on the MERN stack (MongoDB, Express.js, React.js, Node.js), working across both front-end and back-end — implementing features, debugging, and optimizing applications.',
     achievements: [
       'Built end-to-end features across the MERN stack — from React UI down to Express/MongoDB APIs',
