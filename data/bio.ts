@@ -40,7 +40,9 @@ type Project = {
   image: string
   tags: string[]
   category: string
+  /** Public repo link; leave empty for private repos. */
   github: string
+  /** Live site; leave empty until deployed. */
   webapp: string
 }
 
@@ -289,6 +291,54 @@ export const education: Education[] = [
 /* -------------------------------------------------------------------------- */
 
 export const projects: Project[] = [
+  {
+    id: 4,
+    title: 'StayAweigh: Hotel Booking',
+    date: 'May 2025 – Present',
+    description:
+      'Hotel booking for India with live availability, seasonal and weekend pricing, and the full price with GST shown up front. Razorpay payments with deposits, refunds and date changes, GST invoices, an admin dashboard with occupancy and revenue reports, and Playwright tests in CI.',
+    image: '/projects/stayaweigh.webp',
+    tags: ['Ruby on Rails', 'MongoDB', 'Sidekiq', 'Redis', 'React', 'TypeScript', 'Razorpay', 'Docker'],
+    category: 'Web App',
+    github: 'https://github.com/rijulsoni/booking-app-client',
+    webapp: '',
+  },
+  {
+    id: 5,
+    title: 'Synkro: Team Workspace',
+    date: 'October 2026 – Present',
+    description:
+      'An all-in-one workspace: Kanban boards, sprints, in-browser screen recording, step-by-step guides from a Chrome extension, and docs. Each company\'s data is isolated with Postgres row-level security, updates arrive live over Server-Sent Events, and a Claude assistant summarises work.',
+    image: '/projects/synkro.webp',
+    tags: ['Go', 'Gin', 'PostgreSQL', 'Next.js', 'TypeScript', 'Chrome Extension', 'Claude API'],
+    category: 'SaaS',
+    github: '',
+    webapp: '',
+  },
+  {
+    id: 6,
+    title: 'FitCheck: Outfit Polls',
+    date: 'October 2026 – Present',
+    description:
+      'A social app for outfit polls, boards and a digital wardrobe, on web, iOS and Android. A modular Fastify API with domain events and ranked feeds, shared Zod contracts across apps, an AI stylist on Claude with a rule-based fallback, and Razorpay checkout.',
+    image: '/projects/fitcheck.webp',
+    tags: ['Fastify', 'PostgreSQL', 'Drizzle', 'Next.js', 'React Native', 'Expo', 'Claude API'],
+    category: 'Mobile + Web',
+    github: '',
+    webapp: '',
+  },
+  {
+    id: 7,
+    title: 'LearnLoop: Course Marketplace',
+    date: 'February 2025 – Present',
+    description:
+      'A course marketplace with a student app, an instructor dashboard and an Express API. Video uploads, emails and analytics run as BullMQ jobs on Redis, with cached course listings, full-text search, quizzes, coupons, captions with transcripts and resume-where-you-left-off playback.',
+    image: '/projects/learnloop.webp',
+    tags: ['Node.js', 'Express', 'MongoDB', 'Redis', 'BullMQ', 'React', 'Razorpay'],
+    category: 'Web App',
+    github: '',
+    webapp: '',
+  },
   {
     id: 0,
     title: 'Store4you',

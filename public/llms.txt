@@ -25,5 +25,12 @@ Software Engineer at Jungleworks (since June 2025), Mohali, Punjab. Engineering 
 - Payments: Razorpay, Stripe, Worldpay Access, Tookan, tokenized cards (MIT/CIT), webhooks
 - Infra: Docker, AWS, Linux, Git; Jest, RSpec
 
+## Personal projects
+- StayAweigh: hotel booking for India (Ruby on Rails API, MongoDB, Sidekiq, React + TypeScript). Razorpay payments with deposits and refunds, GST invoices, seasonal pricing, admin reports, Playwright tests.
+- Synkro: all-in-one team workspace (Go + Gin, PostgreSQL row-level security, Next.js). Boards, sprints, screen recordings, guides from a Chrome extension, docs, live updates over SSE, Claude assistant.
+- FitCheck: outfit polls and wardrobe app on web, iOS and Android (Fastify, PostgreSQL + Drizzle, Next.js, Expo). Ranked feeds, AI stylist on Claude, Razorpay checkout.
+- LearnLoop: course marketplace (Node.js, Express, MongoDB, Redis + BullMQ, React). Background video/email jobs, caching, search, quizzes, coupons, captions.
+- Earlier: Store4you (MERN + Stripe), a React UI component library in Storybook, a Next.js blog.
+
 ## Education
 B.Tech, Computer Science and Engineering — ABV Government Institute of Engineering & Technology, Shimla (7.7 CGPA).

@@ -53,7 +53,7 @@ export function PersonalProjects() {
                   <div className="absolute top-3 left-3 flex items-center gap-2">
                     <span className="px-2.5 py-1 rounded font-mono text-sm bg-background/85 backdrop-blur border border-border flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-primary glow-dot" />
-                      {project.webapp ? '● live' : '● beta'}
+                      {project.webapp ? '● live' : '● in development'}
                     </span>
                     <span className="px-2.5 py-1 rounded font-mono text-sm bg-background/85 backdrop-blur border border-border text-muted-foreground">
                       {project.category}
@@ -81,14 +81,20 @@ export function PersonalProjects() {
                   </div>
 
                   <div className="mt-auto flex items-center gap-5">
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono text-sm tracking-widest text-muted-foreground hover:text-primary transition-colors"
-                    >
-                      <Github className="w-4 h-4" /> SRC
-                    </a>
+                    {project.github ? (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 font-mono text-sm tracking-widest text-muted-foreground hover:text-primary transition-colors"
+                      >
+                        <Github className="w-4 h-4" /> SRC
+                      </a>
+                    ) : (
+                      <span className="inline-flex items-center gap-1.5 font-mono text-sm tracking-widest text-muted-foreground/70">
+                        <Github className="w-4 h-4" /> PRIVATE REPO
+                      </span>
+                    )}
                     {project.webapp && (
                       <a
                         href={project.webapp}
