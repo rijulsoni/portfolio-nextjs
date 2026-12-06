@@ -6,7 +6,7 @@ Rijul Soni is a backend-focused software engineer working on quick-commerce, del
 - Email: rijulsoni31@gmail.com
 - GitHub: https://github.com/rijulsoni
 - LinkedIn: https://www.linkedin.com/in/rijulsoni31/
-- Resume: https://drive.google.com/file/d/1iRY9rpegQ8KkN3NMdu_3u4OzA0YOwKmE/view?usp=drive_link
+- Resume: https://drive.google.com/file/d/1sIoEXX8fOcYg6Q0xWb48smGDEhTKVAHU/view?usp=sharing
 
 ## Currently
 Software Engineer at Jungleworks (since June 2025), Mohali, Punjab. Engineering core modules for Yelo, a SaaS multi-vendor marketplace powering e-commerce, food, and hyperlocal delivery.

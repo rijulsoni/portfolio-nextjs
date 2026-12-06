@@ -65,7 +65,7 @@ export const Bio = {
   github: 'https://github.com/rijulsoni',
   email: 'sonirijul1@gmail.com',
   resume:
-    'https://drive.google.com/file/d/1iRY9rpegQ8KkN3NMdu_3u4OzA0YOwKmE/view?usp=drive_link',
+    'https://drive.google.com/file/d/1sIoEXX8fOcYg6Q0xWb48smGDEhTKVAHU/view?usp=sharing',
   linkedin: 'https://www.linkedin.com/in/rijulsoni31/',
   insta: 'https://www.instagram.com/rijulsonii/',
 }
