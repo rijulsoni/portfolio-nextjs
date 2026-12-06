@@ -301,7 +301,7 @@ export const projects: Project[] = [
     tags: ['Ruby on Rails', 'MongoDB', 'Sidekiq', 'Redis', 'React', 'TypeScript', 'Razorpay', 'Docker'],
     category: 'Web App',
     github: 'https://github.com/rijulsoni/booking-app-client',
-    webapp: '',
+    webapp: 'https://stayaweigh.buildingbytes.in/',
   },
   {
     id: 5,
@@ -313,7 +313,7 @@ export const projects: Project[] = [
     tags: ['Go', 'Gin', 'PostgreSQL', 'Next.js', 'TypeScript', 'Chrome Extension', 'Claude API'],
     category: 'SaaS',
     github: '',
-    webapp: '',
+    webapp: 'https://synkro.buildingbytes.in/',
   },
   {
     id: 6,
@@ -325,7 +325,7 @@ export const projects: Project[] = [
     tags: ['Fastify', 'PostgreSQL', 'Drizzle', 'Next.js', 'React Native', 'Expo', 'Claude API'],
     category: 'Mobile + Web',
     github: '',
-    webapp: '',
+    webapp: 'https://fitcheck.buildingbytes.in/',
   },
   {
     id: 7,
@@ -337,7 +337,7 @@ export const projects: Project[] = [
     tags: ['Node.js', 'Express', 'MongoDB', 'Redis', 'BullMQ', 'React', 'Razorpay'],
     category: 'Web App',
     github: '',
-    webapp: '',
+    webapp: 'https://learnlooping.buildingbytes.in/',
   },
   {
     id: 0,
