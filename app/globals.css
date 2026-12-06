@@ -3,28 +3,29 @@
 @tailwind utilities;
 
 @layer base {
+  /* Ink + electric blue. Light theme mirrors it on warm paper. */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 4%;
+    --background: 40 20% 96%;
+    --foreground: 225 7% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 4%;
+    --card-foreground: 225 7% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 4%;
-    --primary: 165 75% 30%;
+    --popover-foreground: 225 7% 12%;
+    --primary: 232 79% 52%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 240 6% 96%;
-    --secondary-foreground: 240 10% 10%;
-    --muted: 240 6% 96%;
-    --muted-foreground: 240 5% 42%;
-    --accent: 190 90% 45%;
+    --secondary: 40 12% 91%;
+    --secondary-foreground: 225 7% 12%;
+    --muted: 40 12% 91%;
+    --muted-foreground: 225 4% 40%;
+    --accent: 232 90% 66%;
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 84% 60%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-    --border: 240 6% 90%;
-    --input: 240 6% 90%;
-    --ring: 165 75% 30%;
-    --chart-1: 165 75% 30%;
-    --chart-2: 190 90% 45%;
+    --border: 40 10% 85%;
+    --input: 40 10% 85%;
+    --ring: 232 79% 52%;
+    --chart-1: 232 79% 52%;
+    --chart-2: 232 90% 66%;
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
@@ -32,25 +33,26 @@
   }
 
   .dark {
-    --background: 240 14% 3.5%;
-    --foreground: 0 0% 95%;
-    --card: 240 12% 6%;
-    --card-foreground: 0 0% 95%;
-    --popover: 240 12% 6%;
-    --popover-foreground: 0 0% 95%;
-    --primary: 165 85% 46%;
-    --primary-foreground: 240 14% 3.5%;
-    --secondary: 240 10% 10%;
-    --secondary-foreground: 0 0% 95%;
-    --muted: 240 10% 10%;
-    --muted-foreground: 240 8% 62%;
-    --accent: 190 90% 52%;
-    --accent-foreground: 240 14% 3.5%;
-    --destructive: 0 62% 45%;
+    /* Deep navy + vivid blue. Blue text and buttons clear 5:1 on the background. */
+    --background: 222 33% 6%;
+    --foreground: 220 36% 95%;
+    --card: 223 35% 10%;
+    --card-foreground: 220 36% 95%;
+    --popover: 223 35% 10%;
+    --popover-foreground: 220 36% 95%;
+    --primary: 225 100% 65%;
+    --primary-foreground: 222 33% 6%;
+    --secondary: 223 30% 13%;
+    --secondary-foreground: 220 36% 95%;
+    --muted: 223 30% 13%;
+    --muted-foreground: 223 14% 62%;
+    --accent: 210 100% 72%;
+    --accent-foreground: 222 33% 6%;
+    --destructive: 0 62% 50%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 8% 17%;
-    --input: 240 8% 17%;
-    --ring: 165 85% 46%;
+    --border: 222 28% 16%;
+    --input: 222 28% 16%;
+    --ring: 225 100% 65%;
   }
 }
 
@@ -68,7 +70,7 @@
 
 @layer utilities {
   .text-gradient {
-    background: linear-gradient(115deg, hsl(var(--primary)) 0%, hsl(185 85% 50%) 55%, hsl(215 90% 60%) 100%);
+    background: linear-gradient(115deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -81,11 +83,56 @@
   }
   .code-card {
     @apply border border-border bg-card rounded-xl;
-    box-shadow: 0 1px 0 hsl(240 10% 4% / 0.2), 0 16px 48px -24px hsl(165 85% 46% / 0.16);
+    box-shadow: 0 1px 0 hsl(240 10% 4% / 0.2), 0 16px 48px -24px hsl(var(--primary) / 0.14);
+  }
+  .code-card {
+    position: relative;
+  }
+  /* Border that lights up toward the cursor (positions set in components/fx.tsx). */
+  .code-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(320px circle at var(--mx, -999px) var(--my, -999px), hsl(var(--primary) / 0.75), transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 2;
+  }
+  /* Circle that rises from below to fill the element on hover. */
+  .fill-hover {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .fill-hover::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 160%;
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    background: hsl(var(--primary));
+    transform: translateX(-50%);
+    transition: top 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+    z-index: -1;
+  }
+  .fill-hover:hover::before,
+  .fill-hover:focus-visible::before {
+    top: -30%;
+  }
+  .fill-hover:hover,
+  .fill-hover:focus-visible {
+    color: hsl(var(--primary-foreground)) !important;
+    border-color: hsl(var(--primary)) !important;
   }
   .code-card:hover {
     border-color: hsl(var(--primary) / 0.45);
-    box-shadow: 0 1px 0 hsl(240 10% 4% / 0.2), 0 22px 60px -22px hsl(165 85% 46% / 0.32);
+    box-shadow: 0 1px 0 hsl(240 10% 4% / 0.2), 0 22px 60px -22px hsl(var(--primary) / 0.3);
   }
   .bg-grid-dark {
     background-image:
@@ -95,9 +142,9 @@
   }
   .bg-radial-soft {
     background:
-      radial-gradient(44rem 28rem at 18% 0%, hsl(165 85% 46% / 0.11), transparent 60%),
-      radial-gradient(36rem 24rem at 88% 100%, hsl(190 90% 52% / 0.09), transparent 60%),
-      radial-gradient(30rem 20rem at 55% 45%, hsl(215 90% 60% / 0.05), transparent 60%);
+      radial-gradient(44rem 28rem at 18% 0%, hsl(var(--primary) / 0.12), transparent 60%),
+      radial-gradient(36rem 24rem at 88% 100%, hsl(var(--accent) / 0.08), transparent 60%),
+      radial-gradient(30rem 20rem at 55% 45%, hsl(var(--primary) / 0.04), transparent 60%);
   }
 }
 

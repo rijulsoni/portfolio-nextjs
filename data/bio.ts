@@ -5,7 +5,7 @@
 /*                                   Types                                    */
 /* -------------------------------------------------------------------------- */
 
-type Skill = { name: string; image: string; mono?: boolean }
+type Skill = { name: string; image: string; mono?: boolean; /** Dark logo: show it on a white circle. */ onWhite?: boolean }
 
 type SkillGroup = { title: string; skills: Skill[] }
 
@@ -99,7 +99,7 @@ export const skills: SkillGroup[] = [
   {
     title: 'Data',
     skills: [
-      { name: 'MySQL', image: '/icons/mysql.svg' },
+      { name: 'MySQL', image: '/icons/mysql.svg', onWhite: true },
       { name: 'PostgreSQL', image: '/icons/postgresql.svg' },
       { name: 'MongoDB', image: '/icons/mongodb.svg' },
       { name: 'Redis', image: '/icons/redis.svg' },
@@ -112,7 +112,7 @@ export const skills: SkillGroup[] = [
       { name: 'Razorpay', image: '/icons/razorpay.svg' },
       { name: 'Stripe', image: '/icons/stripe.svg' },
       { name: 'Worldpay', image: '/icons/worldpay.png' },
-      { name: 'Tookan', image: '' },
+      { name: 'Elavon', image: '/icons/elavon.png', onWhite: true },
       { name: 'Tokenized Cards', image: '' },
       { name: 'Webhooks', image: '' },
     ],
@@ -229,7 +229,7 @@ export const experiences: Experience[] = [
       'Implemented geofencing, location-based filtering, and real-time inventory synchronization for hyperlocal serviceability',
       'Integrated Elasticsearch for product search across the merchant catalogue',
       'Built storefront merchandising \u2014 top-selling product shelves, category browsing with live in-stock counts, and frequently-bought-together recommendations computed from order co-occurrence',
-      'Integrated multiple payment gateways (Razorpay, Stripe, Worldpay) and Tookan for automated delivery tracking',
+      'Integrated multiple payment gateways (Razorpay, Stripe, Worldpay, Elavon)',
       'Shipped loyalty-point redemption on products and customer subscriptions with autopay, plus webhooks for real-time notifications',
       'Deployed and maintained applications on AWS, managing MySQL, Elasticsearch, and Redis for high availability',
       'Implemented and maintained RESTful APIs, ensuring secure and efficient data exchange between frontend and backend systems',
@@ -243,6 +243,7 @@ export const experiences: Experience[] = [
       'Razorpay',
       'Stripe',
       'Worldpay',
+      'Elavon',
       'JavaScript',
     ],
   },

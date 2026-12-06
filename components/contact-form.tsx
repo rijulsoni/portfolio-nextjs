@@ -1,109 +1,114 @@
 "use client"
 
 import { motion } from 'framer-motion'
-import { Send } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
+import { Bio } from '@/data/bio'
 import { SectionHeader } from './section-header'
+
+const fields = [
+  { id: 'name', name: 'fullname', type: 'text', label: 'What’s your name?', placeholder: 'John Doe' },
+  { id: 'email', name: 'email', type: 'email', label: 'What’s your email?', placeholder: 'john@example.com' },
+] as const
+
+const inputClass =
+  'w-full bg-transparent border-0 border-b border-border px-0 py-4 text-xl placeholder:text-muted-foreground/50 focus:border-primary focus:outline-none focus:ring-0 transition-colors'
 
 const Contact = () => {
   return (
-    <section id="contact" className="py-20 md:py-24">
-      <div className="container mx-auto px-6">
-        <SectionHeader
-          index="06"
-          title="Open Channel"
-          comment="POST /api/v1/contact — expects { name, email, message }"
-          align="center"
-        />
+    <section id="contact" className="py-24 md:py-32">
+      <SectionHeader
+        index="06"
+        label="Contact"
+        title="Let’s talk"
+        comment="Have a role, a project or a question? Send a message and I’ll reply within a day."
+      />
 
-        <div className="max-w-2xl mx-auto">
-          <div className="code-card p-6 md:p-8 overflow-hidden">
-            <div className="flex flex-wrap items-center gap-3 mb-6 font-mono text-sm">
-              <span className="px-2 py-0.5 rounded text-sm font-bold bg-primary/15 text-primary">
-                POST
-              </span>
-              <span className="text-foreground">/api/v1/contact</span>
-              <span className="ml-auto hidden sm:inline text-muted-foreground text-sm tracking-widest">Content-Type: application/json</span>
-            </div>
-
-            <form
-              className="space-y-5 font-mono text-sm"
-              action="https://public.herotofu.com/v1/145ea390-2af7-11ef-b435-b1ba21672864"
-              method="post"
-              acceptCharset="UTF-8"
+      <div className="grid gap-16 lg:grid-cols-[2fr_1fr]">
+        <form
+          action="https://public.herotofu.com/v1/145ea390-2af7-11ef-b435-b1ba21672864"
+          method="post"
+          acceptCharset="UTF-8"
+          className="space-y-10"
+        >
+          {fields.map((f, i) => (
+            <motion.div
+              key={f.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: i * 0.08 }}
+              className="flex gap-6"
             >
-              <motion.div
-                initial={{ opacity: 0, x: -16 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4 }}
-              >
-                <label htmlFor="name" className="block text-sm text-muted-foreground mb-2">
-                  <span className="text-primary">{'"name"'}</span>:
+              <span className="pt-5 text-sm tabular-nums text-muted-foreground">0{i + 1}</span>
+              <div className="flex-1">
+                <label htmlFor={f.id} className="block text-lg font-medium">
+                  {f.label}
                 </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="fullname"
-                  placeholder={'"John Doe"'}
-                  className="w-full px-4 py-3 rounded-lg bg-secondary/50 border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-sm"
-                />
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, x: 16 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: 0.08 }}
-              >
-                <label htmlFor="email" className="block text-sm text-muted-foreground mb-2">
-                  <span className="text-primary">{'"email"'}</span>:
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  placeholder={'"john@example.com"'}
-                  className="w-full px-4 py-3 rounded-lg bg-secondary/50 border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-sm"
-                />
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: 0.16 }}
-              >
-                <label htmlFor="message" className="block text-sm text-muted-foreground mb-2">
-                  <span className="text-primary">{'"message"'}</span>:
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows={5}
-                  placeholder={'"Your message..."'}
-                  className="w-full px-4 py-3 rounded-lg bg-secondary/50 border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-sm resize-none"
-                ></textarea>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: 0.24 }}
-              >
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  type="submit"
-                  className="w-full py-4 rounded-lg font-mono text-sm tracking-widest font-semibold flex items-center justify-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 transition-all shadow-lg shadow-primary/25"
-                >
-                  <Send className="w-4 h-4" />
-                  SEND REQUEST
-                </motion.button>
-                <p className="text-center text-sm font-mono text-muted-foreground mt-3">
-                  Expect: <span className="text-primary">200 OK</span> — I reply within 24h
-                </p>
-              </motion.div>
-            </form>
+                <input id={f.id} name={f.name} type={f.type} required placeholder={f.placeholder} className={inputClass} />
+              </div>
+            </motion.div>
+          ))}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.16 }}
+            className="flex gap-6"
+          >
+            <span className="pt-5 text-sm tabular-nums text-muted-foreground">03</span>
+            <div className="flex-1">
+              <label htmlFor="message" className="block text-lg font-medium">
+                Your message
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                rows={4}
+                required
+                placeholder="Hello Rijul, can you help me with…"
+                className={`${inputClass} resize-none`}
+              />
+            </div>
+          </motion.div>
+
+          <motion.button
+            type="submit"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            className="ml-auto flex h-36 w-36 items-center justify-center gap-1.5 rounded-full bg-primary text-lg font-medium text-primary-foreground shadow-xl shadow-primary/25"
+          >
+            Send it <ArrowUpRight className="h-5 w-5" />
+          </motion.button>
+        </form>
+
+        <aside className="space-y-10 lg:pt-4">
+          <div>
+            <p className="mb-3 text-xs uppercase tracking-[0.2em] text-muted-foreground">Contact details</p>
+            <a href={`mailto:${Bio.email}`} className="text-lg underline-offset-4 hover:text-primary hover:underline">
+              {Bio.email}
+            </a>
           </div>
-        </div>
+          <div>
+            <p className="mb-3 text-xs uppercase tracking-[0.2em] text-muted-foreground">Based in</p>
+            <p className="text-lg">Mohali, Punjab, India</p>
+          </div>
+          <div>
+            <p className="mb-3 text-xs uppercase tracking-[0.2em] text-muted-foreground">Socials</p>
+            <ul className="space-y-2 text-lg">
+              {[
+                ['GitHub', Bio.github],
+                ['LinkedIn', Bio.linkedin],
+                ['Instagram', Bio.insta],
+              ].map(([label, href]) => (
+                <li key={label}>
+                  <a href={href} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-primary hover:underline">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
       </div>
     </section>
   )

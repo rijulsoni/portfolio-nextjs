@@ -7,6 +7,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useTheme } from './theme-provider'
 import { Bio } from '@/data/bio'
+import { scrollToTarget } from './fx'
 
 const navItems = [
   { name: 'About', href: '#about' },
@@ -41,18 +42,10 @@ export default function Header() {
     if (e) e.preventDefault()
     setIsMobileMenuOpen(false)
     if (href === '/') {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      scrollToTarget(0, 0)
       return
     }
-    setTimeout(() => {
-      const element = document.querySelector(href)
-      if (element) {
-        const headerOffset = 80
-        const elementPosition = element.getBoundingClientRect().top
-        const offsetPosition = elementPosition + window.pageYOffset - headerOffset
-        window.scrollTo({ top: offsetPosition, behavior: 'smooth' })
-      }
-    }, 100)
+    setTimeout(() => scrollToTarget(href), 100)
   }
 
   return (
@@ -72,8 +65,12 @@ export default function Header() {
           <span className="relative w-9 h-9 rounded-full overflow-hidden border border-primary/40 ring-1 ring-primary/20 group-hover:scale-105 transition-transform">
             <Image src={Bio.profile} alt={Bio.name} fill className="object-cover" />
           </span>
-          <span className="hidden sm:inline font-mono text-sm text-muted-foreground group-hover:text-primary transition-colors">
-            rijul_soni
+          <span className="hidden sm:flex overflow-hidden whitespace-nowrap text-sm font-medium">
+            <span className="transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:rotate-[360deg]">©</span>
+            <span className="relative ml-1.5 overflow-hidden">
+              <span className="block transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full">Code by Rijul</span>
+              <span className="absolute inset-0 block translate-y-full text-primary transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-0">Rijul Soni</span>
+            </span>
           </span>
         </Link>
 
@@ -88,9 +85,10 @@ export default function Header() {
               <Link
                 href={item.href}
                 onClick={(e) => handleNavClick(item.href, e)}
-                className="px-3.5 py-2 text-sm font-medium rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+                className="group relative flex flex-col items-center px-3.5 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
               >
                 {item.name}
+                <span className="absolute bottom-0 w-1.5 h-1.5 rounded-full bg-primary scale-0 transition-transform duration-300 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-100" />
               </Link>
             </motion.div>
           ))}
@@ -126,7 +124,7 @@ export default function Header() {
 
       <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-secondary/50">
         <motion.div
-          className="h-full bg-gradient-to-r from-primary via-emerald-400 to-primary"
+          className="h-full bg-gradient-to-r from-primary via-accent to-primary"
           animate={{ width: `${progress}%` }}
           transition={{ ease: 'easeOut', duration: 0.15 }}
         />

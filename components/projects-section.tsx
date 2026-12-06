@@ -155,7 +155,43 @@ await gateway.charge(token.id, {
   mit: true,
   schemeTransactionReference: cit.schemeTransactionReference,
 });`,
-    tags: ['Worldpay Access', 'Razorpay', 'Stripe', 'Tookan', 'Webhooks', 'Node.js'],
+    tags: ['Worldpay Access', 'Razorpay', 'Stripe', 'Webhooks', 'Node.js'],
+  },
+  {
+    slug: 'subscriptions',
+    title: 'Subscription renewals — the saved card pays on time, once',
+    outcome: 'Customer plans renew on their own: the saved card is charged before the plan runs out, and a renewal is never billed twice.',
+    metrics: [
+      { value: '1 h', label: 'charged ahead of expiry' },
+      { value: 'fair share', label: 'batch capacity per marketplace' },
+      { value: '1 id', label: 'per billing cycle, retry-safe' },
+    ],
+    problem:
+      'Customers buy plans on Yelo storefronts \u2014 a set number of orders over a set number of days. Every cycle they had to come back and pay again by hand; when they forgot, the plan lapsed and their next order failed the subscription check at checkout.',
+    constraint:
+      'Card data never touches our servers \u2014 only the gateway\u2019s stored-card reference. One renewal job serves every marketplace, so a marketplace with thousands of due renewals cannot be allowed to starve the small ones. And a charge can succeed at the gateway while our process dies before recording it: the next run must not charge that customer again.',
+    built:
+      'The first payment saves a mandate \u2014 the gateway\u2019s card reference, last four digits and brand \u2014 and schedules the next charge 1 hour before the plan expires. A cron job claims due mandates in batches: capacity is split fairly across marketplaces, and each claimed row is marked processing under a batch id. Every renewal goes through a gateway router (Worldpay today; other gateways plug in) with a transaction id built from the customer, the plan and the due time, so retrying asks for the same charge rather than a new one. A success records the payment, opens the next cycle from the old expiry date, moves the next charge date and emails a receipt. A reconciler picks up anything stuck in processing for three hours, asks the gateway whether that transaction id was charged, and either completes the renewal or releases it.',
+    tradeoff:
+      'When the reconciler cannot tell what happened, it parks the renewal for a person to review instead of retrying. Resolving those takes longer, but an ambiguous charge is never repeated \u2014 and because the new cycle starts from the old expiry, charging an hour early never costs the customer a day.',
+    file: 'renewal_cycle.js',
+    excerpt: `// one id per customer, plan and billing cycle: retries ask for the same charge
+const txnId = \`TXN-\${sub.customerId}-\${sub.planId}-\${format(sub.nextCharge)}\`;
+
+const result = await gatewayRouter.chargeStoredMandate({
+  paymentMethod: mandate.paymentMethod,   // Worldpay today, more later
+  mandateRef: mandate.ref,                // stored card, never raw card data
+  amount: plan.amount,
+  transactionId: txnId,
+});
+
+if (result.alreadyCharged) return completeRenewal(sub, txnId); // crashed last time
+if (!result.valid) return markFailed(sub);
+
+// next cycle starts from the old expiry, not from today
+const expiry = max(now(), sub.expiry).add(plan.days - 1, 'day').endOf('day');
+await renewCycle(sub, { txnId, expiry, nextCharge: expiry.subtract(1, 'hour') });`,
+    tags: ['Node.js', 'MySQL', 'Worldpay', 'Cron jobs', 'Idempotency', 'Stored cards'],
   },
   {
     slug: 'watermark',
@@ -212,19 +248,17 @@ const CopyButton = ({ text }: { text: string }) => {
 }
 
 /** Label sits in a fixed left column so the prose forms one readable measure. */
-const Field = ({ label, children }: { label: string; children: React.ReactNode }) => (
-  <div className="sm:flex sm:gap-6">
-    <p className="font-mono text-sm text-primary/80 shrink-0 sm:w-28 mb-1 sm:mb-0 sm:pt-0.5">
-      {label}
-    </p>
-    <p className="text-sm text-muted-foreground leading-relaxed max-w-prose">{children}</p>
+const Field = ({ label, children, wide }: { label: string; children: React.ReactNode; wide?: boolean }) => (
+  <div className="border-t border-border pt-5">
+    <p className="mb-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">{label}</p>
+    <p className={`text-base leading-relaxed text-foreground/85 ${wide ? 'max-w-4xl md:text-lg' : 'max-w-prose'}`}>{children}</p>
   </div>
 )
 
 const CodeBlock = ({ file, code }: { file: string; code: string }) => {
   const [open, setOpen] = useState(false)
   return (
-    <div className="rounded-lg border border-border bg-background/60 overflow-hidden">
+    <div className="rounded-2xl border border-border bg-background/60 overflow-hidden">
       <div className="flex items-center justify-between px-4 py-2.5 bg-secondary/40 font-mono text-sm text-muted-foreground">
         <button
           onClick={() => setOpen((v) => !v)}
@@ -249,70 +283,77 @@ const CodeBlock = ({ file, code }: { file: string; code: string }) => {
 
 export function Projects() {
   return (
-    <section id="work" className="py-20 md:py-24 bg-secondary/40">
-      <div className="container mx-auto px-4">
-        <SectionHeader
-          index="04"
-          title="Selected Work"
-          comment={`${caseStudies.length} case studies — problem, constraint, trade-off, result`}
-        />
+    <section id="work" className="py-24 md:py-32">
+      <SectionHeader
+        index="04"
+        label="Selected work"
+        title="Case studies"
+        comment={`${caseStudies.length} projects from work: the problem, the constraint, the trade-off and the result.`}
+      />
 
-        <div className="max-w-5xl mx-auto space-y-10">
-          {caseStudies.map((cs, index) => (
+      <div className="space-y-8">
+        {caseStudies.map((cs, index) => {
+          const [name, tagline] = cs.title.split(' — ')
+          return (
             <motion.article
               key={cs.slug}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.5, delay: index * 0.08 }}
-              className="code-card p-6 sm:p-8"
+              transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+              className="code-card rounded-[2rem] p-6 sm:p-10 lg:p-14"
             >
-              <div className="flex flex-wrap items-center gap-2 mb-5 font-mono text-sm tracking-widest text-muted-foreground">
-                <span className="text-primary">$</span> cat /work/{cs.slug}
-                <span className="ml-auto text-primary">● shipped</span>
+              <div className="mb-8 flex items-center justify-between gap-4">
+                <span className="text-sm tabular-nums text-muted-foreground">
+                  {String(index + 1).padStart(2, '0')} / {String(caseStudies.length).padStart(2, '0')}
+                </span>
+                <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-sm text-primary">
+                  <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+                  Shipped
+                </span>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-bold mb-2">{cs.title}</h3>
-              <p className="text-base sm:text-lg text-primary font-mono mb-7">{cs.outcome}</p>
+              <h3 className="text-[clamp(2rem,4.5vw,3.75rem)] font-semibold leading-[1.02] tracking-[-0.04em]">
+                {name}
+              </h3>
+              {tagline && <p className="mt-2 text-xl text-muted-foreground">{tagline}</p>}
+              <p className="mt-6 max-w-3xl text-xl sm:text-2xl leading-snug text-primary">{cs.outcome}</p>
 
               {/* The measured result, given the weight prose can't carry. */}
-              <dl className="grid grid-cols-1 sm:grid-cols-3 gap-y-5 gap-x-6 mb-8 border-y border-border/70 py-6">
+              <dl className="my-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
                 {cs.metrics.map((m) => (
-                  <div key={m.label}>
-                    <dt className="font-mono text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
-                      {m.value}
-                    </dt>
-                    <dd className="text-sm text-muted-foreground mt-1">{m.label}</dd>
+                  <div key={m.label} className="rounded-2xl border border-border bg-background/50 p-5">
+                    <dt className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em]">{m.value}</dt>
+                    <dd className="mt-1 text-sm text-muted-foreground">{m.label}</dd>
                   </div>
                 ))}
               </dl>
 
-              <div className="space-y-5 mb-7">
+              <div className="grid gap-6 md:grid-cols-2 md:gap-x-10 mb-8">
                 <Field label="Problem">{cs.problem}</Field>
                 <Field label="Constraint">{cs.constraint}</Field>
-                <Field label="What I built">{cs.built}</Field>
+                <div className="md:col-span-2">
+                  <Field label="What I built" wide>{cs.built}</Field>
+                </div>
               </div>
 
-              <div className="rounded-lg border border-primary/30 bg-primary/5 p-5 mb-7">
-                <p className="font-mono text-sm text-primary mb-1.5">The trade-off I made</p>
-                <p className="text-sm leading-relaxed max-w-prose">{cs.tradeoff}</p>
+              <div className="mb-8 rounded-2xl bg-primary p-6 sm:p-8 text-primary-foreground">
+                <p className="mb-2 text-xs uppercase tracking-[0.2em] opacity-70">The trade-off I made</p>
+                <p className="text-lg leading-relaxed max-w-3xl">{cs.tradeoff}</p>
               </div>
 
               <CodeBlock file={cs.file} code={cs.excerpt} />
 
-              <div className="flex flex-wrap gap-2 mt-6">
+              <div className="mt-6 flex flex-wrap gap-2">
                 {cs.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-2.5 py-1 text-sm font-mono rounded bg-secondary text-muted-foreground border border-border/60"
-                  >
+                  <span key={tag} className="rounded-full border border-border px-3.5 py-1.5 text-sm text-muted-foreground">
                     {tag}
                   </span>
                 ))}
               </div>
             </motion.article>
-          ))}
-        </div>
+          )
+        })}
       </div>
     </section>
   )

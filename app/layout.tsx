@@ -4,7 +4,9 @@ import { ThemeProvider } from '@/components/theme-provider'
 import Header from '@/components/header'
 import Footer from '@/components/footer'
 import { Toaster } from '@/components/ui/toaster'
+import { CursorSpotlight, CustomCursor, Preloader, SmoothScroll } from '@/components/fx'
 import { cn } from '@/lib/utils'
+import 'lenis/dist/lenis.css'
 import './globals.css'
 
 const geistSans = Geist({
@@ -108,6 +110,10 @@ export default function RootLayout({
         )}
       >
         <ThemeProvider>
+          <SmoothScroll />
+          <Preloader />
+          <CursorSpotlight />
+          <CustomCursor />
           <div className="flex flex-col min-h-screen bg-background text-foreground">
             <Header />
             <main className="flex-1">{children}</main>

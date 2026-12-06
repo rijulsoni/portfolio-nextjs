@@ -14,7 +14,7 @@ Software Engineer at Jungleworks (since June 2025), Mohali, Punjab. Engineering 
 ## Key facts
 - Cut delivery-assignment latency by 35% via Node.js API improvements and MySQL query optimization.
 - Implemented geofencing, location-based filtering, and real-time inventory synchronization for hyperlocal serviceability.
-- Integrated multiple payment gateways (Razorpay, Stripe, Worldpay Access) and Tookan for automated delivery tracking.
+- Integrated multiple payment gateways (Razorpay, Stripe, Worldpay Access, Elavon).
 - Tokenized card payments with recurring (MIT/CIT) flows — Worldpay schemeTransactionReference reuse for continued MIT billing; PCI-safe handling.
 - Previously: Associate Software Engineer at Watermark Insights (Ruby on Rails, PostgreSQL, MongoDB, React, Redux, Docker, RSpec, Jest).
 
@@ -22,7 +22,7 @@ Software Engineer at Jungleworks (since June 2025), Mohali, Punjab. Engineering 
 - Frontend: Next.js, React, Redux, TypeScript
 - Backend: Node.js, Express.js, Ruby on Rails, REST APIs, JWT
 - Data: MySQL, PostgreSQL, MongoDB, Redis, Elasticsearch
-- Payments: Razorpay, Stripe, Worldpay Access, Tookan, tokenized cards (MIT/CIT), webhooks
+- Payments: Razorpay, Stripe, Worldpay Access, Elavon, tokenized cards (MIT/CIT), webhooks
 - Infra: Docker, AWS, Linux, Git; Jest, RSpec
 
 ## Personal projects

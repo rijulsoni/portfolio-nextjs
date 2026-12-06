@@ -5,6 +5,7 @@ import { ArrowUpRight, Github } from 'lucide-react'
 import Image from 'next/image'
 import { projects } from "@/data/bio"
 import { SectionHeader } from './section-header'
+import { ProjectHoverList } from './project-hover-list'
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -18,16 +19,19 @@ const cardVariants = {
 
 export function PersonalProjects() {
   return (
-    <section id="projects" className="py-20 md:py-24">
-      <div className="container mx-auto px-4">
+    <section id="projects" className="py-24 md:py-32">
+      <div>
         <SectionHeader
           index="05"
-          title="Projects"
-          comment="personal builds — deployed, live, iterated on"
+          label="Side projects"
+          title="Things I’ve built"
+          comment="Personal builds, deployed and live, that I keep improving."
         />
 
+        <ProjectHoverList />
+
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 gap-6"
+          className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:hidden"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-60px' }}
